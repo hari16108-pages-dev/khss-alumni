@@ -1,0 +1,99 @@
+# ==========================================================
+# Cloudflare Pages Custom HTTP Headers Configuration
+# Deployment Domain: https://khss-alumni.pages.dev
+# ==========================================================
+
+# Global Security & Caching Defaults
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(self), microphone=(self), display-capture=(self), geolocation=(), accelerometer=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, POST, OPTIONS, HEAD
+  Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With
+
+# HTML pages - Never Cache Stale (Must revalidate immediately for fresh Open Graph scrapers)
+/
+  Cache-Control: public, max-age=0, must-revalidate
+  Access-Control-Allow-Origin: *
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+  Access-Control-Allow-Origin: *
+
+# Social Media & Open Graph Previews (WhatsApp, Facebook, Twitter, LinkedIn, Telegram)
+/og-preview.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Content-Type: image/png
+  Access-Control-Allow-Origin: *
+
+/og-preview-square.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Content-Type: image/png
+  Access-Control-Allow-Origin: *
+
+/og-preview.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Content-Type: image/jpeg
+  Access-Control-Allow-Origin: *
+
+/og-preview-square.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Content-Type: image/jpeg
+  Access-Control-Allow-Origin: *
+
+/logo-card.png
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Content-Type: image/png
+  Access-Control-Allow-Origin: *
+
+/logo-card.jpg
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+  Content-Type: image/jpeg
+  Access-Control-Allow-Origin: *
+
+# Service Worker - Never Cache Stale (Must revalidate immediately)
+/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+# Web App Manifests - Revalidate quickly
+/manifest.webmanifest
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: application/manifest+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/manifest.json
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: application/manifest+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+# Static Assets (Images, Icons, Fonts) - Long-term caching
+/icons/*
+  Cache-Control: public, max-age=2592000, immutable
+  Access-Control-Allow-Origin: *
+
+/*.png
+  Cache-Control: public, max-age=2592000, immutable
+  Access-Control-Allow-Origin: *
+
+/*.jpg
+  Cache-Control: public, max-age=2592000, immutable
+  Access-Control-Allow-Origin: *
+
+/*.svg
+  Cache-Control: public, max-age=2592000, immutable
+  Access-Control-Allow-Origin: *
+
+/*.css
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: text/css; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/*.js
+  Cache-Control: public, max-age=0, must-revalidate
+  Content-Type: application/javascript; charset=utf-8
+  Access-Control-Allow-Origin: *

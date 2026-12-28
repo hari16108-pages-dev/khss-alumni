@@ -1,0 +1,7 @@
+# Redundant archives & OS metadata
+cloudflare-deployment.zip
+dist/
+desktop.ini
+*.onetoc2
+Thumbs.db
+.DS_Store

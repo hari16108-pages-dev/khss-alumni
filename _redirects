@@ -1,0 +1,27 @@
+# ==========================================================
+# Cloudflare Pages Redirects & SPA Route Protection
+# Deployment Domain: https://khss-alumni.pages.dev
+# ==========================================================
+
+# Explicit static asset rules ensure static assets are never rewritten
+/og-preview.png /og-preview.png 200
+/og-preview.jpg /og-preview.jpg 200
+/og-preview-square.png /og-preview-square.png 200
+/og-preview-square.jpg /og-preview-square.jpg 200
+/logo-card.png /logo-card.png 200
+/logo-card.jpg /logo-card.jpg 200
+/icons/* /icons/:splat 200
+/manifest.json /manifest.json 200
+/manifest.webmanifest /manifest.webmanifest 200
+/sw.js /sw.js 200
+/style.css /style.css 200
+/app.js /app.js 200
+/pwa.js /pwa.js 200
+/KHSSE_Database.xlsx https://docs.google.com/spreadsheets/d/1ouuOQjEVkouMGSARLrcSiXTqCUQtRP_7a22Mp59i4aw/edit 302
+/KHSS_Database.xlsx https://docs.google.com/spreadsheets/d/1ouuOQjEVkouMGSARLrcSiXTqCUQtRP_7a22Mp59i4aw/edit 302
+/KHSSE_Database_Google_Sheets_Refresh_Macro.js /KHSSE_Database_Google_Sheets_Refresh_Macro.js 200
+
+# Single Page Application (SPA) Fallback Route Protection:
+# Directs all route paths (e.g. /directory, /conference, /chat, /mentorship, /admin)
+# to index.html with HTTP 200 status code
+/* /index.html 200
